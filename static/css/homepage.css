@@ -1,0 +1,498 @@
+/* GLOBAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial Black', Arial, sans-serif;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    overflow-x: hidden;
+}
+/* END GLOBAL STYLES */
+
+/* HERO SECTION STYLES */
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, rgba(10,10,10,0.95), rgba(30,30,30,0.9)), 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23111" width="1200" height="800"/><path d="M300 400h100v-80h50v80h100v50h-100v80h-50v-80h-100z" fill="%23222" opacity="0.3"/><path d="M700 400h100v-80h50v80h100v50h-100v80h-50v-80h-100z" fill="%23222" opacity="0.3"/></svg>');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    border-bottom: 5px solid #d4af37;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 50px,
+        rgba(212, 175, 55, 0.03) 50px,
+        rgba(212, 175, 55, 0.03) 51px
+    );
+}
+/* END HERO SECTION STYLES */
+
+/* NAVIGATION STYLES */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 2px solid #d4af37;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #d4af37;
+}
+/* END NAVIGATION STYLES */
+
+/* TYPOGRAPHY AND BUTTON STYLES */
+h1 {
+    font-size: 5rem;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    margin-bottom: 1rem;
+    text-shadow: 4px 4px 8px rgba(0,0,0,0.9);
+    position: relative;
+    z-index: 1;
+    animation: fadeInDown 1s ease;
+}
+
+.tagline {
+    font-size: 1.5rem;
+    color: #c0c0c0;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.cta-button {
+    background: #d4af37;
+    color: #0a0a0a;
+    padding: 1.2rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 900;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.cta-button:hover {
+    background: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+}
+/* END TYPOGRAPHY AND BUTTON STYLES */
+
+/* FEATURES SECTION STYLES */
+.features {
+    padding: 5rem 2rem;
+    background: #151515;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: #1a1a1a;
+    padding: 2.5rem;
+    border: 3px solid #333;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.feature-card:hover::before {
+    left: 100%;
+}
+
+.feature-card:hover {
+    border-color: #d4af37;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #d4af37;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.feature-card p {
+    color: #b0b0b0;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+/* END FEATURES SECTION STYLES */
+
+/* PRICING SECTION STYLES */
+.pricing {
+    padding: 5rem 2rem;
+    background: #0a0a0a;
+    text-align: center;
+}
+
+.pricing h2 {
+    font-size: 3rem;
+    color: #d4af37;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.pricing-description {
+    color: #b0b0b0;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.price-tag {
+    font-size: 4rem;
+    color: #fff;
+    font-weight: 900;
+    margin: 2rem 0;
+}
+
+.price-tag span {
+    font-size: 2rem;
+    color: #d4af37;
+}
+
+.pricing-note {
+    color: #d4af37;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+.pricing-button {
+    margin-top: 2rem;
+}
+/* END PRICING SECTION STYLES */
+
+/* FOOTER STYLES */
+footer {
+    background: #000;
+    padding: 2rem;
+    text-align: center;
+    color: #666;
+    border-top: 3px solid #d4af37;
+}
+
+.footer-location {
+    font-size: 1.2rem;
+    color: #d4af37;
+    margin-bottom: 1rem;
+}
+
+.footer-tagline {
+    margin-top: 1rem;
+    color: #888;
+}
+/* END FOOTER STYLES */
+
+/* GYM SHOWCASE SECTION STYLES */
+.gym-showcase {
+    padding: 0;
+    background: #151515;
+    text-align: center;
+    overflow: hidden;
+}
+
+.showcase-title {
+    font-size: 3rem;
+    color: #d4af37;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    padding: 0 2rem;
+    margin-top: 2rem;
+}
+
+.showcase-subtitle {
+    color: #b0b0b0;
+    font-size: 1.2rem;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0 2rem;
+}
+
+.image-carousel {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    min-height: 500px;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+}
+
+.image-carousel:active {
+    cursor: grabbing;
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+    will-change: transform;
+}
+
+.carousel-track.dragging {
+    transition: none;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+}
+
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 2rem;
+    z-index: 5;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    padding: 3rem 2rem 2rem;
+    color: #fff;
+}
+
+.slide-caption h3 {
+    font-size: 2rem;
+    color: #d4af37;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.slide-caption p {
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(212, 175, 55, 0.8);
+    color: #0a0a0a;
+    border: none;
+    width: 60px;
+    height: 60px;
+    font-size: 2.5rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+}
+
+.carousel-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+    left: 2rem;
+}
+
+.carousel-btn.next {
+    right: 2rem;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 0 2rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border: 2px solid #555;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dot.active {
+    background: #d4af37;
+    border-color: #d4af37;
+    transform: scale(1.3);
+}
+
+@media (max-width: 768px) {
+    .image-carousel {
+        height: 50vh;
+        min-height: 400px;
+    }
+    
+    .carousel-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.8rem;
+    }
+    
+    .carousel-btn.prev {
+        left: 1rem;
+    }
+    
+    .carousel-btn.next {
+        right: 1rem;
+    }
+    
+    .slide-caption h3 {
+        font-size: 1.5rem;
+    }
+    
+    .slide-caption p {
+        font-size: 0.9rem;
+    }
+}
+/* END GYM SHOWCASE SECTION STYLES */
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3rem;
+        letter-spacing: 4px;
+    }
+    .tagline {
+        font-size: 1rem;
+    }
+    .nav-links {
+        gap: 1rem;
+    }
+    .carousel-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+}
