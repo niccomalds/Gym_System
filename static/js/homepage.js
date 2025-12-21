@@ -354,3 +354,258 @@ window.addEventListener('scroll', debouncedCheckVisibility);
 
 console.log("All interactive features initialized successfully!");
 // END EVENT LISTENERS
+
+// MODAL / POPUP FUNCTIONALITY
+
+let modal = null;
+let modalOverlay = null;
+
+// Initialize Modal
+function initModal() {
+    modal = document.querySelector('.modal-container');
+    modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+    const signupForm = document.getElementById('signupForm');
+    
+    if (!modal || !modalOverlay) return;
+    
+    // Close modal when clicking close button
+    if (modalClose) {
+        modalClose.addEventListener('click', closeModal);
+    }
+    
+    // Close modal when clicking overlay
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+            closeModal();
+        }
+    });
+    
+    // Close modal with ESC key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+            closeModal();
+        }
+    });
+    
+    // Handle form submission
+    if (signupForm) {
+        signupForm.addEventListener('submit', handleFormSubmit);
+    }
+    
+    // Add CTA button listeners to open modal
+    const ctaButtons = document.querySelectorAll('.cta-button');
+    ctaButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            openModal();
+        });
+    });
+}
+
+// Open Modal
+function openModal() {
+    if (!modalOverlay) return;
+    
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    
+    // Focus on first input field
+    setTimeout(() => {
+        const firstInput = document.getElementById('fullName');
+        if (firstInput) firstInput.focus();
+    }, 400);
+}
+
+// Close Modal
+function closeModal() {
+    if (!modalOverlay) return;
+    
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = ''; // Restore scrolling
+    
+    // Reset form after animation completes
+    setTimeout(() => {
+        const form = document.getElementById('signupForm');
+        if (form) form.reset();
+    }, 400);
+}
+
+// Handle Form Submission
+function handleFormSubmit(e) {
+    e.preventDefault();
+    
+    const submitBtn = e.target.querySelector('.modal-submit-btn');
+    const formData = new FormData(e.target);
+    
+    // Add loading state
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+    
+    // Collect form data
+    const data = {
+        fullName: formData.get('fullName'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        experience: formData.get('experience'),
+        goals: formData.get('goals'),
+        terms: formData.get('terms')
+    };
+    
+    console.log('Form submitted with data:', data);
+    
+    // Simulate API call (replace with actual backend call)
+    setTimeout(() => {
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+        
+        // Show success message
+        showSuccessMessage();
+        
+        // Close modal after success
+        setTimeout(() => {
+            closeModal();
+        }, 2000);
+        
+        // Here you would normally send data to backend:
+        // fetch('/api/signup', {
+        //     method: 'POST',
+        //     headers: { 'Content-Type': 'application/json' },
+        //     body: JSON.stringify(data)
+        // })
+        // .then(response => response.json())
+        // .then(result => {
+        //     // Handle success
+        // })
+        // .catch(error => {
+        //     // Handle error
+        // });
+        
+    }, 1500);
+}
+
+// Show Success Message
+function showSuccessMessage() {
+    const modalContent = document.querySelector('.modal-content');
+    if (!modalContent) return;
+    
+    // Create success message element
+    const successDiv = document.createElement('div');
+    successDiv.className = 'success-message';
+    successDiv.innerHTML = `
+        <div class="success-icon">✓</div>
+        <h3>Welcome to BAKAL Gym!</h3>
+        <p>We'll contact you shortly to complete your registration.</p>
+    `;
+    
+    // Add success styles
+    successDiv.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #1a1a1a;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem;
+        z-index: 100;
+    `;
+    
+    const successIcon = successDiv.querySelector('.success-icon');
+    if (successIcon) {
+        successIcon.style.cssText = `
+            width: 80px;
+            height: 80px;
+            background: #d4af37;
+            color: #0a0a0a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            animation: scaleIn 0.5s ease;
+        `;
+    }
+    
+    const successTitle = successDiv.querySelector('h3');
+    if (successTitle) {
+        successTitle.style.cssText = `
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        `;
+    }
+    
+    const successText = successDiv.querySelector('p');
+    if (successText) {
+        successText.style.cssText = `
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            font-family: Arial, sans-serif;
+        `;
+    }
+    
+    // Add scale-in animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    modalContent.appendChild(successDiv);
+    
+    // Remove success message when modal closes
+    setTimeout(() => {
+        successDiv.remove();
+        style.remove();
+    }, 2500);
+}
+
+// Phone number formatting (optional enhancement)
+function formatPhoneNumber(input) {
+    let value = input.value.replace(/\D/g, '');
+    
+    if (value.startsWith('63')) {
+        value = value.substring(2);
+    }
+    
+    if (value.length <= 3) {
+        input.value = value;
+    } else if (value.length <= 6) {
+        input.value = value.slice(0, 3) + ' ' + value.slice(3);
+    } else if (value.length <= 10) {
+        input.value = value.slice(0, 3) + ' ' + value.slice(3, 6) + ' ' + value.slice(6);
+    } else {
+        input.value = value.slice(0, 3) + ' ' + value.slice(3, 6) + ' ' + value.slice(6, 10);
+    }
+}
+
+// Add phone formatting to phone input
+document.addEventListener('DOMContentLoaded', () => {
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function() {
+            formatPhoneNumber(this);
+        });
+    }
+});
+
+// Initialize modal when DOM is ready
+document.addEventListener('DOMContentLoaded', initModal);
+
+// END MODAL / POPUP FUNCTIONALITY
