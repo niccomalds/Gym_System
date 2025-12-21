@@ -1,17 +1,38 @@
 // BAKAL GYM HOMEPAGE JAVASCRIPT
 
 // INITIAL SETUP
-// Simple JavaScript for the homepage
 console.log("BAKAL GYM Homepage loaded");
 
 // Function to handle the CTA button clicks
 function handleCTAClick(message) {
     alert(message);
 }
+
+// Function to handle scroll fade effects
+function initScrollFade() {
+    // Trigger check on load
+    checkVisibility();
+    
+    // Check visibility on scroll
+    window.addEventListener('scroll', checkVisibility);
+}
+
+function checkVisibility() {
+    const fadeSections = document.querySelectorAll('.fade-section');
+    const windowHeight = window.innerHeight;
+    
+    fadeSections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        
+        // Trigger fade when section is 150px from the bottom of the viewport
+        if (sectionTop < windowHeight - 150) {
+            section.classList.add('visible');
+        }
+    });
+}
 // END INITIAL SETUP
 
 // CAROUSEL FUNCTIONALITY
-// Carousel functionality with drag support
 let currentSlide = 0;
 const totalSlides = 5;
 let isDragging = false;
@@ -140,32 +161,35 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize carousel
     initCarousel();
     
+    // Initialize scroll fade effects
+    initScrollFade();
+    
     // Add event listeners to CTA buttons
     const ctaButtons = document.querySelectorAll('.cta-button');
     
     ctaButtons.forEach(button => {
         button.addEventListener('click', function() {
-            const defaultMessage = "Ready to lift? Contact us to start your journey!";
-            const message = this.getAttribute('data-message') || defaultMessage;
+            const message = this.getAttribute('data-message') || "Ready to lift? Contact us to start your journey!";
             handleCTAClick(message);
         });
     });
-});
-
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-        
-        if (targetElement) {
-            window.scrollTo({
-                top: targetElement.offsetTop - 80,
-                behavior: 'smooth'
-            });
-        }
+    
+    // Smooth scrolling for navigation links
+    const navLinks = document.querySelectorAll('a[href^="#"]');
+    navLinks.forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
     });
 });
 // END EVENT LISTENERS

@@ -5,11 +5,32 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Arial Black', Arial, sans-serif;
     background: #0a0a0a;
     color: #e0e0e0;
     overflow-x: hidden;
+}
+
+/* Fade-in animation for sections */
+.fade-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+
+.fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Remove bottom margins to eliminate gaps */
+section, .gym-showcase, footer {
+    margin-bottom: 0;
 }
 /* END GLOBAL STYLES */
 
@@ -26,7 +47,6 @@ body {
     align-items: center;
     text-align: center;
     position: relative;
-    border-bottom: 5px solid #d4af37;
 }
 
 .hero::before {
@@ -101,7 +121,7 @@ h1 {
     text-shadow: 4px 4px 8px rgba(0,0,0,0.9);
     position: relative;
     z-index: 1;
-    animation: fadeInDown 1s ease;
+    animation: fadeInDown 1s ease 0.3s both;
 }
 
 .tagline {
@@ -113,7 +133,7 @@ h1 {
     font-weight: bold;
     position: relative;
     z-index: 1;
-    animation: fadeInUp 1s ease 0.3s both;
+    animation: fadeInUp 1s ease 0.6s both;
 }
 
 .cta-button {
@@ -130,7 +150,7 @@ h1 {
     box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
     position: relative;
     z-index: 1;
-    animation: fadeInUp 1s ease 0.6s both;
+    animation: fadeInUp 1s ease 0.9s both;
 }
 
 .cta-button:hover {
@@ -405,6 +425,7 @@ footer {
     justify-content: center;
     gap: 1rem;
     margin-top: 2rem;
+    margin-bottom: 2rem;
     padding: 0 2rem;
 }
 
@@ -485,14 +506,5 @@ footer {
     }
     .nav-links {
         gap: 1rem;
-    }
-    .carousel-container {
-        flex-direction: column;
-        gap: 1rem;
-    }
-    .carousel-btn {
-        width: 40px;
-        height: 40px;
-        font-size: 1.5rem;
     }
 }
