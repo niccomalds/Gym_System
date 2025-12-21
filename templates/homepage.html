@@ -6,80 +6,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BAKAL GYM - Pure Iron. Pure Strength.</title>
-    <link rel="stylesheet" href="{% static 'css/homepage.css' %}?v=1.3">
+    <link rel="stylesheet" href="{% static 'css/homepage.css' %}?v=2.0">
 </head>
 <body>
-    <!-- Navigation Bar -->
+    <!-- Navigation Bar with Progress Indicator -->
     <nav>
         <div class="logo">⚡ BAKAL</div>
         <ul class="nav-links">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#showcase">Showcase</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#hero" class="nav-link">Home</a></li>
+            <li><a href="#features" class="nav-link">Features</a></li>
+            <li><a href="#showcase" class="nav-link">Showcase</a></li>
+            <li><a href="#pricing" class="nav-link">Pricing</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
     </nav>
+    <div class="scroll-progress" id="scrollProgress"></div>
 <!-- END HEADER AND NAVIGATION SECTION -->
 
 <!-- HERO SECTION -->
-    <section class="hero">
-        <h1>BAKAL GYM</h1>
-        <p class="tagline">Pure Iron. Pure Strength. Pure Dedication.</p>
-        <button class="cta-button" data-message="Ready to lift? Contact us to start your journey!">START YOUR JOURNEY</button>
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="animate-text">BAKAL GYM</h1>
+            <p class="tagline animate-text">Pure Iron. Pure Strength. Pure Dedication.</p>
+            <button class="cta-button animate-text" data-message="Ready to lift? Contact us to start your journey!">START YOUR JOURNEY</button>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="arrow-down"></div>
+        </div>
     </section>
 <!-- END HERO SECTION -->
 
 <!-- FEATURES SECTION -->
     <section class="features fade-section" id="features">
-        <div class="feature-card">
-            <div class="feature-icon">🏋️</div>
-            <h3>Real Iron</h3>
-            <p>No fancy machines. Just heavy steel, barbells, and dumbbells. Built for serious lifters who want authentic strength training.</p>
+        <div class="section-header">
+            <h2 class="section-title">Why Choose BAKAL?</h2>
+            <p class="section-subtitle">Real strength comes from dedication, not decoration</p>
         </div>
+        
+        <div class="features-grid">
+            <div class="feature-card stagger-animation" style="--delay: 0.1s">
+                <div class="feature-icon">🏋️</div>
+                <h3>Real Iron</h3>
+                <p>No fancy machines. Just heavy steel, barbells, and dumbbells. Built for serious lifters who want authentic strength training.</p>
+            </div>
 
-        <div class="feature-card">
-            <div class="feature-icon">💪</div>
-            <h3>Brotherhood</h3>
-            <p>Join a community of dedicated lifters. We push each other, spot each other, and grow together. No egos, just respect.</p>
-        </div>
+            <div class="feature-card stagger-animation" style="--delay: 0.2s">
+                <div class="feature-icon">💪</div>
+                <h3>Brotherhood</h3>
+                <p>Join a community of dedicated lifters. We push each other, spot each other, and grow together. No egos, just respect.</p>
+            </div>
 
-        <div class="feature-card">
-            <div class="feature-icon">💰</div>
-            <h3>Affordable</h3>
-            <p>Quality training shouldn't cost a fortune. We keep it simple and accessible so everyone can build their strength.</p>
-        </div>
+            <div class="feature-card stagger-animation" style="--delay: 0.3s">
+                <div class="feature-icon">💰</div>
+                <h3>Affordable</h3>
+                <p>Quality training shouldn't cost a fortune. We keep it simple and accessible so everyone can build their strength.</p>
+            </div>
 
-        <div class="feature-card">
-            <div class="feature-icon">🔥</div>
-            <h3>No Frills</h3>
-            <p>No air conditioning. No mirrors everywhere. No juice bar. Just pure, unfiltered lifting in its rawest form.</p>
-        </div>
+            <div class="feature-card stagger-animation" style="--delay: 0.4s">
+                <div class="feature-icon">🔥</div>
+                <h3>No Frills</h3>
+                <p>No air conditioning. No mirrors everywhere. No juice bar. Just pure, unfiltered lifting in its rawest form.</p>
+            </div>
 
-        <div class="feature-card">
-            <div class="feature-icon">⚙️</div>
-            <h3>Proven Methods</h3>
-            <p>Old-school training that has built champions for decades. Squat, bench, deadlift. The fundamentals that never fail.</p>
-        </div>
+            <div class="feature-card stagger-animation" style="--delay: 0.5s">
+                <div class="feature-icon">⚙️</div>
+                <h3>Proven Methods</h3>
+                <p>Old-school training that has built champions for decades. Squat, bench, deadlift. The fundamentals that never fail.</p>
+            </div>
 
-        <div class="feature-card">
-            <div class="feature-icon">🎯</div>
-            <h3>Results Only</h3>
-            <p>We don't care about Instagram poses. We care about PRs, gains, and becoming the strongest version of yourself.</p>
+            <div class="feature-card stagger-animation" style="--delay: 0.6s">
+                <div class="feature-icon">🎯</div>
+                <h3>Results Only</h3>
+                <p>We don't care about Instagram poses. We care about PRs, gains, and becoming the strongest version of yourself.</p>
+            </div>
         </div>
     </section>
 <!-- END FEATURES SECTION -->
 
 <!-- GYM SHOWCASE SECTION -->
     <section class="gym-showcase fade-section" id="showcase">
+        <div class="section-header">
+            <h2 class="showcase-title">THE IRON TEMPLE</h2>
+            <p class="showcase-subtitle">See where legends are forged</p>
+        </div>
+        
         <div class="image-carousel">
             <div class="carousel-track" id="carouselTrack">
-                <!-- Replace these src paths with your actual image paths -->
                 <div class="carousel-slide">
                     <img src="{% static 'images/bakal1.jpg' %}" alt="Lifting Floor">
-                    <div class="slide-overlay">
-                        <h2 class="showcase-title">THE IRON TEMPLE</h2>
-                        <p class="showcase-subtitle">See where legends are forged</p>
-                    </div>
                     <div class="slide-caption">
                         <h3>The Lifting Floor</h3>
                         <p>Raw concrete. Heavy plates. The sound of iron meeting iron.</p>
@@ -88,10 +103,6 @@
                 
                 <div class="carousel-slide">
                     <img src="{% static 'images/bakal2.jpg' %}" alt="Equipment">
-                    <div class="slide-overlay">
-                        <h2 class="showcase-title">THE IRON TEMPLE</h2>
-                        <p class="showcase-subtitle">See where legends are forged</p>
-                    </div>
                     <div class="slide-caption">
                         <h3>The Equipment</h3>
                         <p>Handcrafted barbells, homemade dumbbells, welded power racks.</p>
@@ -100,10 +111,6 @@
                 
                 <div class="carousel-slide">
                     <img src="{% static 'images/bakal3.jpg' %}" alt="Community">
-                    <div class="slide-overlay">
-                        <h2 class="showcase-title">THE IRON TEMPLE</h2>
-                        <p class="showcase-subtitle">See where legends are forged</p>
-                    </div>
                     <div class="slide-caption">
                         <h3>The Community</h3>
                         <p>Brothers and sisters in iron. Building each other up every day.</p>
@@ -112,10 +119,6 @@
                 
                 <div class="carousel-slide">
                     <img src="{% static 'images/bakal4.jpg' %}" alt="Atmosphere">
-                    <div class="slide-overlay">
-                        <h2 class="showcase-title">THE IRON TEMPLE</h2>
-                        <p class="showcase-subtitle">See where legends are forged</p>
-                    </div>
                     <div class="slide-caption">
                         <h3>The Atmosphere</h3>
                         <p>No AC, just fans and sweat. Lifting in its purest form.</p>
@@ -124,10 +127,6 @@
                 
                 <div class="carousel-slide">
                     <img src="{% static 'images/bakal5.jpg' %}" alt="Results">
-                    <div class="slide-overlay">
-                        <h2 class="showcase-title">THE IRON TEMPLE</h2>
-                        <p class="showcase-subtitle">See where legends are forged</p>
-                    </div>
                     <div class="slide-caption">
                         <h3>The Results</h3>
                         <p>PR boards. Transformations. Proof that hard work pays off.</p>
@@ -143,25 +142,69 @@
     </section>
 <!-- END GYM SHOWCASE SECTION -->
 
+<!-- STATS SECTION -->
+    <section class="stats-section fade-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" data-target="500">0</div>
+                <div class="stat-label">Members</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="15">0</div>
+                <div class="stat-label">Years Strong</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="10000">0</div>
+                <div class="stat-label">PRs Broken</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="100">0</div>
+                <div class="stat-label">Success Stories</div>
+            </div>
+        </div>
+    </section>
+<!-- END STATS SECTION -->
+
 <!-- PRICING SECTION -->
     <section class="pricing fade-section" id="pricing">
-        <h2>Simple Pricing</h2>
-        <p class="pricing-description">No contracts. No hidden fees. Just lift.</p>
-        <div class="price-tag">
-            <span>₱</span>250<span>/month</span>
+        <div class="section-header">
+            <h2>Simple Pricing</h2>
+            <p class="pricing-description">No contracts. No hidden fees. Just lift.</p>
         </div>
-        <p class="pricing-note">Unlimited access. Bring your dedication.</p>
-        <button class="cta-button pricing-button" data-message="Contact us to sign up!">JOIN NOW</button>
+        
+        <div class="pricing-card">
+            <div class="price-tag">
+                <span>₱</span>250<span>/month</span>
+            </div>
+            <ul class="pricing-features">
+                <li>✓ Unlimited gym access</li>
+                <li>✓ All equipment included</li>
+                <li>✓ Community support</li>
+                <li>✓ No commitment required</li>
+                <li>✓ Pay-as-you-go flexibility</li>
+            </ul>
+            <p class="pricing-note">Unlimited access. Bring your dedication.</p>
+            <button class="cta-button pricing-button" data-message="Contact us to sign up!">JOIN NOW</button>
+        </div>
     </section>
 <!-- END PRICING SECTION -->
 
 <!-- FOOTER SECTION -->
     <footer class="fade-section" id="contact">
-        <p class="footer-location">📍 Find us in the heart of Matalom, Leyte</p>
-        <p>BAKAL GYM © 2024 | Where legends are forged</p>
-        <p class="footer-tagline">Pure Iron. Pure Strength. Pure Results.</p>
+        <div class="footer-content">
+            <div class="footer-logo">⚡ BAKAL GYM</div>
+            <p class="footer-location">📍 Find us in the heart of Matalom, Leyte</p>
+            <div class="footer-social">
+                <a href="#" class="social-link">Facebook</a>
+                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link">Contact</a>
+            </div>
+            <p class="footer-copyright">BAKAL GYM © 2024 | Where legends are forged</p>
+            <p class="footer-tagline">Pure Iron. Pure Strength. Pure Results.</p>
+        </div>
     </footer>
-    <script src="{% static 'js/homepage.js' %}?v=1.3"></script>
+    
+    <script src="{% static 'js/homepage.js' %}?v=2.0"></script>
 </body>
 </html>
 <!-- END FOOTER SECTION -->
