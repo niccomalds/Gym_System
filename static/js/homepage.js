@@ -5,7 +5,8 @@ console.log("BAKAL GYM Homepage loaded");
 
 // Function to handle the CTA button clicks
 function handleCTAClick(message) {
-    alert(message);
+    // Instead of showing an alert, open the signup modal
+    openModal();
 }
 
 // SCROLL PROGRESS BAR
@@ -444,9 +445,14 @@ function handleFormSubmit(e) {
     
     // Collect form data
     const data = {
-        fullName: formData.get('fullName'),
+        username: formData.get('fullName').replace(/\s+/g, '').toLowerCase(), // Create username from full name
+        first_name: formData.get('fullName').split(' ')[0],
+        last_name: formData.get('fullName').split(' ').slice(1).join(' '),
         email: formData.get('email'),
-        phone: formData.get('phone'),
+        password1: 'TempPass123!', // We'll use a default password that will need to be changed
+        password2: 'TempPass123!',
+        phone_number: formData.get('phone'),
+        membership_type: 'basic', // Default to basic membership
         experience: formData.get('experience'),
         goals: formData.get('goals'),
         terms: formData.get('terms')
@@ -454,34 +460,68 @@ function handleFormSubmit(e) {
     
     console.log('Form submitted with data:', data);
     
-    // Simulate API call (replace with actual backend call)
-    setTimeout(() => {
+    // Send data to Django backend
+    fetch('/register/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': getCookie('csrftoken') // Django CSRF token
+        },
+        body: new URLSearchParams(data)
+    })
+    .then(response => {
+        // Check if the response is JSON
+        const contentType = response.headers.get('content-type');
+        if (contentType && contentType.includes('application/json')) {
+            return response.json();
+        } else {
+            // If not JSON, return a success object
+            return response.text().then(text => {
+                console.log('Non-JSON response:', text);
+                return { success: true };
+            });
+        }
+    })
+    .then(result => {
         submitBtn.classList.remove('loading');
         submitBtn.disabled = false;
         
-        // Show success message
-        showSuccessMessage();
-        
-        // Close modal after success
-        setTimeout(() => {
-            closeModal();
-        }, 2000);
-        
-        // Here you would normally send data to backend:
-        // fetch('/api/signup', {
-        //     method: 'POST',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify(data)
-        // })
-        // .then(response => response.json())
-        // .then(result => {
-        //     // Handle success
-        // })
-        // .catch(error => {
-        //     // Handle error
-        // });
-        
-    }, 1500);
+        if (result.success) {
+            // Show success message
+            showSuccessMessage();
+            
+            // Close modal after success
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        } else {
+            // Handle errors
+            console.error('Registration failed:', result.errors);
+            alert('Registration failed. Please try again.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+        alert('An error occurred. Please try again.');
+    });
+}
+
+// Helper function to get CSRF token
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
 }
 
 // Show Success Message

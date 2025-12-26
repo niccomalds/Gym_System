@@ -23,3 +23,9 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Old directories to prevent them from reappearing
+/css/
+/html/
+/js/
+index.html
